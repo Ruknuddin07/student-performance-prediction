@@ -1,8 +1,12 @@
 # Student Performance Prediction
 
-An AI/ML portfolio project for Ruknuddin07, BE CSE (AI & ML), class of 2027.
-
 Predict a final score using a ridge regression model with standardized study hours, attendance percentage, and prior score. Report held-out MAE and RMSE alongside a training-mean baseline.
+
+## Run the demo
+
+Compare the model with a mean-score baseline on 60 held-out synthetic records.
+
+Use the Run button in your editor or `python app.py` after installing the dependencies. The demo works from any working directory. Use `python app.py --help` to see the options for your own inputs.
 
 ## Setup
 
@@ -16,6 +20,12 @@ Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin
 
 ```bash
 python -m pip install -r requirements.txt
+python app.py
+```
+
+## Example with explicit arguments
+
+```bash
 python app.py --evaluate
 python app.py --predict 8 85 67
 python -m unittest discover -v

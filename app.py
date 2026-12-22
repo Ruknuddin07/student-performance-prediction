@@ -1,6 +1,7 @@
 """Student Performance Prediction command-line demo."""
 
 import argparse
+import sys
 import csv
 import json
 from pathlib import Path
@@ -51,19 +52,23 @@ def evaluate(features, outcomes):
                 baseline_rmse=root_mean_squared_error(y_test, baseline))
 
 
-def main():
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path(__file__).parent / "data/students.csv")
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--evaluate", action="store_true")
     action.add_argument("--predict", type=float, nargs=3,
                         metavar=("HOURS", "ATTENDANCE", "PRIOR_SCORE"))
-    args = parser.parse_args()
+    if not argv:
+        argv = ["--evaluate"]
+    args = parser.parse_args(argv)
     try:
         features, outcomes = load_data(args.data)
         result = (evaluate(features, outcomes) if args.evaluate else
                   dict(predicted_score=float(predict(train(features, outcomes), [args.predict])[0])))
-    except (OSError, KeyError, ValueError) as error:
+    except (OSError, KeyError, TypeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
 
