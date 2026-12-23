@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student score estimator · Khuzaima Ruknuddin</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body style="--accent:#8fe4b1">
+<main>
+<header><a href="https://github.com/Ruknuddin07"><span class="logo">KR</span>Khuzaima Ruknuddin</a><a href="https://github.com/Ruknuddin07/student-performance-prediction">View source ↗</a></header>
+<div class="intro"><span class="tag">INTERACTIVE DEMO &nbsp; / &nbsp; RIDGE REGRESSION</span>
+<h1>Student score estimator</h1><p>Explore how three inputs affect a model trained on synthetic student records. Adjust the sliders to compare scenarios.</p></div>
+<div class="grid">
+<section><h2>Study profile</h2>
+<div><div class="row"><label for="x0">Weekly study hours</label><output id="v0"></output></div><input id="x0" type="range" min="0" max="25" value="8"></div>
+<div><div class="row"><label for="x1">Attendance (%)</label><output id="v1"></output></div><input id="x1" type="range" min="40" max="100" value="85"></div>
+<div><div class="row"><label for="x2">Previous score</label><output id="v2"></output></div><input id="x2" type="range" min="25" max="100" value="67"></div>
+<button id="reset">Restore sample</button></section>
+<section><small>ESTIMATED SCORE / 100</small>
+<div class="big" id="result" aria-live="polite"></div>
+<div id="bar"></div>
+<p id="diff"></p>
+<article><h3>Average error on 60 test records</h3><div id="metrics" class="stack"></div></article></section>
+</div>
+<footer><p>This browser calculator uses coefficients exported from the Python model. The data is simulated. These estimates should never be used to grade students.</p><a href="https://github.com/Ruknuddin07/student-performance-prediction#readme">Run the Python app ↗</a></footer>
+</main>
+</body>
+</html>
